@@ -1,13 +1,15 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { useUserStore } from '../stores/user'
+const { t } = useI18n()
 const user = useUserStore()
 </script>
 
 <template>
   <section class="py-16 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10">
-      <h1 class="text-3xl font-bold text-gray-900">Leaderboard</h1>
-      <p class="text-gray-500 mt-2">Top learners this week</p>
+      <h1 class="text-3xl font-bold text-gray-900">{{ t('leaderboard.title') }}</h1>
+      <p class="text-gray-500 mt-2">{{ t('leaderboard.subtitle') }}</p>
     </div>
 
     <div class="bg-white border border-gray-100 rounded-2xl divide-y divide-gray-100">

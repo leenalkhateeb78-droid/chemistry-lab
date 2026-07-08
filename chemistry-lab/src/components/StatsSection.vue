@@ -13,7 +13,7 @@ const items = [
 </script>
 
 <template>
-  <section class="border-y border-gray-100 bg-white">
+  <section class="border-y border-gray-100 bg-white/70 backdrop-blur-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
       <div v-for="s in items" :key="s.key">
         <p class="text-3xl font-extrabold text-primary-600">{{ s.value }}</p>

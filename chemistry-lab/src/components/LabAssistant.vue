@@ -156,7 +156,8 @@ function send(text) {
         </div>
 
         <!-- Messages -->
-        <div ref="scrollBox" class="flex-1 overflow-y-auto px-3 py-4 space-y-3 chat-scroll bg-gradient-to-b from-primary-50/40 to-white">
+        <div ref="scrollBox" class="flex-1 overflow-y-auto p
+        -3 py-4 space-y-3 chat-scroll bg-gradient-to-b from-primary-50/40 to-white">
           <div v-for="(m, i) in messages" :key="i" class="flex" :class="m.from === 'user' ? 'justify-end' : 'justify-start'">
             <div
               class="max-w-[80%] px-3.5 py-2.5 text-sm leading-relaxed shadow-sm animate-pop"

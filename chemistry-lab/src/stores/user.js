@@ -2,7 +2,6 @@ import { defineStore } from 'pinia'
 
 export const useUserStore = defineStore('user', {
   state: () => ({
-    name: 'You',
     level: 3,
     xp: 1240,
     xpNeeded: 1500,
@@ -20,12 +19,12 @@ export const useUserStore = defineStore('user', {
       { rank: 7, name: 'You', xp: 1240, isYou: true },
     ],
     achievements: [
-      { title: 'First Experiment', unlocked: true },
-      { title: '5-Day Streak', unlocked: true },
-      { title: 'Quiz Master', unlocked: true },
-      { title: 'Fast Learner', unlocked: false },
-      { title: 'Perfect Score', unlocked: false },
-      { title: 'Chemistry Pro', unlocked: false },
+      { key: 'a1', unlocked: true },
+      { key: 'a2', unlocked: true },
+      { key: 'a3', unlocked: true },
+      { key: 'a4', unlocked: false },
+      { key: 'a5', unlocked: false },
+      { key: 'a6', unlocked: false },
     ],
   }),
   getters: {
