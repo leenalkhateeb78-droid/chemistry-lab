@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { ref, computed, nextTick, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FlaskConical, Send, X, Sparkles, RotateCcw } from 'lucide-vue-next'
@@ -19,12 +19,12 @@ const messages = ref([
 
 function computedGreeting() {
   return locale.value === 'ar'
-    ? 'أهلاً فيك! أنا فلاسكو 🧪 مساعدك في مختبر الكيمياء الافتراضي. اسألني عن التجارب أو المختبر أو كيف تبدأ!'
-    : "Hi! I'm Flasko 🧪 your Virtual Chemistry Lab assistant. Ask me about experiments, the lab, or how to get started!"
+    ? 'Ø£Ù‡Ù„Ø§Ù‹ ÙÙŠÙƒ! Ø£Ù†Ø§ ÙÙ„Ø§Ø³ÙƒÙˆ ðŸ§ª Ù…Ø³Ø§Ø¹Ø¯Ùƒ ÙÙŠ Ù…Ø®ØªØ¨Ø± Ø§Ù„ÙƒÙŠÙ…ÙŠØ§Ø¡ Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ. Ø§Ø³Ø£Ù„Ù†ÙŠ Ø¹Ù† Ø§Ù„ØªØ¬Ø§Ø±Ø¨ Ø£Ùˆ Ø§Ù„Ù…Ø®ØªØ¨Ø± Ø£Ùˆ ÙƒÙŠÙ ØªØ¨Ø¯Ø£!'
+    : "Hi! I'm Flasko ðŸ§ª your Virtual Chemistry Lab assistant. Ask me about experiments, the lab, or how to get started!"
 }
 
 const suggestions = computed(() => locale.value === 'ar'
-  ? ['شو أسوي أول شي؟', 'احكيلي عن المختبر الافتراضي', 'كيف بكسب نقاط خبرة؟', 'التجارب آمنة؟']
+  ? ['Ø´Ùˆ Ø£Ø³ÙˆÙŠ Ø£ÙˆÙ„ Ø´ÙŠØŸ', 'Ø§Ø­ÙƒÙŠÙ„ÙŠ Ø¹Ù† Ø§Ù„Ù…Ø®ØªØ¨Ø± Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ', 'ÙƒÙŠÙ Ø¨ÙƒØ³Ø¨ Ù†Ù‚Ø§Ø· Ø®Ø¨Ø±Ø©ØŸ', 'Ø§Ù„ØªØ¬Ø§Ø±Ø¨ Ø¢Ù…Ù†Ø©ØŸ']
   : ['Where do I start?', 'Tell me about the virtual lab', 'How do I earn XP?', 'Is it safe?'])
 
 function toggle() {
@@ -50,46 +50,46 @@ function findAnswer(raw) {
 
   const has = (arr) => arr.some((w) => q.includes(w))
 
-  if (has(['start', 'begin', 'ابدأ', 'أول', 'اول شي', 'كيف ابدا'])) {
+  if (has(['start', 'begin', 'Ø§Ø¨Ø¯Ø£', 'Ø£ÙˆÙ„', 'Ø§ÙˆÙ„ Ø´ÙŠ', 'ÙƒÙŠÙ Ø§Ø¨Ø¯Ø§'])) {
     router.push('/experiments')
     return isAr
-      ? 'أفضل بداية هي صفحة "التجارب" — اختار تجربة سهلة متل "معايرة حمض-قاعدة" ودوس ابدأ. رحت فتحتلك الصفحة الآن! 🚀'
-      : 'The best start is the Experiments page — pick an easy one like "Acid-Base Titration" and hit Start. I just opened it for you! 🚀'
+      ? 'Ø£ÙØ¶Ù„ Ø¨Ø¯Ø§ÙŠØ© Ù‡ÙŠ ØµÙØ­Ø© "Ø§Ù„ØªØ¬Ø§Ø±Ø¨" â€” Ø§Ø®ØªØ§Ø± ØªØ¬Ø±Ø¨Ø© Ø³Ù‡Ù„Ø© Ù…ØªÙ„ "Ù…Ø¹Ø§ÙŠØ±Ø© Ø­Ù…Ø¶-Ù‚Ø§Ø¹Ø¯Ø©" ÙˆØ¯ÙˆØ³ Ø§Ø¨Ø¯Ø£. Ø±Ø­Øª ÙØªØ­ØªÙ„Ùƒ Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø¢Ù†! ðŸš€'
+      : 'The best start is the Experiments page â€” pick an easy one like "Acid-Base Titration" and hit Start. I just opened it for you! ðŸš€'
   }
-  if (has(['lab', 'virtual lab', 'مختبر', 'المختبر'])) {
+  if (has(['lab', 'virtual lab', 'Ù…Ø®ØªØ¨Ø±', 'Ø§Ù„Ù…Ø®ØªØ¨Ø±'])) {
     router.push('/lab')
     return isAr
-      ? 'المختبر الافتراضي فيه تفاعل حقيقي: ضيف HCl أو NaOH أو الكاشف وشوف الرقم الهيدروجيني ودرجة الحرارة تتغير بشكل حي. جربه بنفسك! 🔬'
-      : 'The Virtual Lab lets you mix HCl, NaOH, and an indicator and watch pH and temperature react live. Try it yourself! 🔬'
+      ? 'Ø§Ù„Ù…Ø®ØªØ¨Ø± Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ ÙÙŠÙ‡ ØªÙØ§Ø¹Ù„ Ø­Ù‚ÙŠÙ‚ÙŠ: Ø¶ÙŠÙ HCl Ø£Ùˆ NaOH Ø£Ùˆ Ø§Ù„ÙƒØ§Ø´Ù ÙˆØ´ÙˆÙ Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ù‡ÙŠØ¯Ø±ÙˆØ¬ÙŠÙ†ÙŠ ÙˆØ¯Ø±Ø¬Ø© Ø§Ù„Ø­Ø±Ø§Ø±Ø© ØªØªØºÙŠØ± Ø¨Ø´ÙƒÙ„ Ø­ÙŠ. Ø¬Ø±Ø¨Ù‡ Ø¨Ù†ÙØ³Ùƒ! ðŸ”¬'
+      : 'The Virtual Lab lets you mix HCl, NaOH, and an indicator and watch pH and temperature react live. Try it yourself! ðŸ”¬'
   }
-  if (has(['xp', 'point', 'badge', 'نقاط', 'خبرة', 'أوسمة', 'وسام'])) {
+  if (has(['xp', 'point', 'badge', 'Ù†Ù‚Ø§Ø·', 'Ø®Ø¨Ø±Ø©', 'Ø£ÙˆØ³Ù…Ø©', 'ÙˆØ³Ø§Ù…'])) {
     return isAr
-      ? 'بتكسب نقاط خبرة كل ما تكمل تجربة، وبتفتح أوسمة بصفحة "الإنجازات". كمّل التجارب بالتتابع عشان تحافظ على الـ streak! 🏅'
-      : 'You earn XP every time you finish an experiment, and unlock badges on the Achievements page. Keep your daily streak going for bonus XP! 🏅'
+      ? 'Ø¨ØªÙƒØ³Ø¨ Ù†Ù‚Ø§Ø· Ø®Ø¨Ø±Ø© ÙƒÙ„ Ù…Ø§ ØªÙƒÙ…Ù„ ØªØ¬Ø±Ø¨Ø©ØŒ ÙˆØ¨ØªÙØªØ­ Ø£ÙˆØ³Ù…Ø© Ø¨ØµÙØ­Ø© "Ø§Ù„Ø¥Ù†Ø¬Ø§Ø²Ø§Øª". ÙƒÙ…Ù‘Ù„ Ø§Ù„ØªØ¬Ø§Ø±Ø¨ Ø¨Ø§Ù„ØªØªØ§Ø¨Ø¹ Ø¹Ø´Ø§Ù† ØªØ­Ø§ÙØ¸ Ø¹Ù„Ù‰ Ø§Ù„Ù€ streak! ðŸ…'
+      : 'You earn XP every time you finish an experiment, and unlock badges on the Achievements page. Keep your daily streak going for bonus XP! ðŸ…'
   }
-  if (has(['safe', 'danger', 'آمن', 'خطر', 'أمان'])) {
+  if (has(['safe', 'danger', 'Ø¢Ù…Ù†', 'Ø®Ø·Ø±', 'Ø£Ù…Ø§Ù†'])) {
     return isAr
-      ? 'كلشي هون افتراضي 100% — بدون انسكاب ولا دخان ولا خطر حقيقي. جرب أي تفاعل بارتياح! ✅'
-      : "Everything here is 100% virtual — no spills, no fumes, no real risk. Feel free to experiment freely! ✅"
+      ? 'ÙƒÙ„Ø´ÙŠ Ù‡ÙˆÙ† Ø§ÙØªØ±Ø§Ø¶ÙŠ 100% â€” Ø¨Ø¯ÙˆÙ† Ø§Ù†Ø³ÙƒØ§Ø¨ ÙˆÙ„Ø§ Ø¯Ø®Ø§Ù† ÙˆÙ„Ø§ Ø®Ø·Ø± Ø­Ù‚ÙŠÙ‚ÙŠ. Ø¬Ø±Ø¨ Ø£ÙŠ ØªÙØ§Ø¹Ù„ Ø¨Ø§Ø±ØªÙŠØ§Ø­! âœ…'
+      : "Everything here is 100% virtual â€” no spills, no fumes, no real risk. Feel free to experiment freely! âœ…"
   }
-  if (has(['leaderboard', 'متصدر', 'ترتيب'])) {
+  if (has(['leaderboard', 'Ù…ØªØµØ¯Ø±', 'ØªØ±ØªÙŠØ¨'])) {
     router.push('/leaderboard')
-    return isAr ? 'هاي قائمة المتصدرين لهالأسبوع 🏆' : "Here's this week's leaderboard 🏆"
+    return isAr ? 'Ù‡Ø§ÙŠ Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…ØªØµØ¯Ø±ÙŠÙ† Ù„Ù‡Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹ ðŸ†' : "Here's this week's leaderboard ðŸ†"
   }
-  if (has(['contact', 'تواصل', 'اتصل'])) {
+  if (has(['contact', 'ØªÙˆØ§ØµÙ„', 'Ø§ØªØµÙ„'])) {
     router.push('/contact')
-    return isAr ? 'فتحتلك صفحة التواصل، راسلنا بأي وقت! ✉️' : 'Opened the contact page for you — reach out anytime! ✉️'
+    return isAr ? 'ÙØªØ­ØªÙ„Ùƒ ØµÙØ­Ø© Ø§Ù„ØªÙˆØ§ØµÙ„ØŒ Ø±Ø§Ø³Ù„Ù†Ø§ Ø¨Ø£ÙŠ ÙˆÙ‚Øª! âœ‰ï¸' : 'Opened the contact page for you â€” reach out anytime! âœ‰ï¸'
   }
-  if (has(['hi', 'hello', 'hey', 'مرحبا', 'هاي', 'السلام'])) {
-    return isAr ? 'هاي! 👋 كيف بقدر ساعدك اليوم بمختبر الكيمياء؟' : 'Hey there! 👋 How can I help with your chemistry lab today?'
+  if (has(['hi', 'hello', 'hey', 'Ù…Ø±Ø­Ø¨Ø§', 'Ù‡Ø§ÙŠ', 'Ø§Ù„Ø³Ù„Ø§Ù…'])) {
+    return isAr ? 'Ù‡Ø§ÙŠ! ðŸ‘‹ ÙƒÙŠÙ Ø¨Ù‚Ø¯Ø± Ø³Ø§Ø¹Ø¯Ùƒ Ø§Ù„ÙŠÙˆÙ… Ø¨Ù…Ø®ØªØ¨Ø± Ø§Ù„ÙƒÙŠÙ…ÙŠØ§Ø¡ØŸ' : 'Hey there! ðŸ‘‹ How can I help with your chemistry lab today?'
   }
-  if (has(['thank', 'شكرا', 'يعطيك'])) {
-    return isAr ? 'العفو! 😊 دايما هون إذا احتجتني.' : "You're welcome! 😊 I'm always here if you need me."
+  if (has(['thank', 'Ø´ÙƒØ±Ø§', 'ÙŠØ¹Ø·ÙŠÙƒ'])) {
+    return isAr ? 'Ø§Ù„Ø¹ÙÙˆ! ðŸ˜Š Ø¯Ø§ÙŠÙ…Ø§ Ù‡ÙˆÙ† Ø¥Ø°Ø§ Ø§Ø­ØªØ¬ØªÙ†ÙŠ.' : "You're welcome! ðŸ˜Š I'm always here if you need me."
   }
 
   return isAr
-    ? 'ممكن تسأل عن "التجارب" أو "المختبر" أو "نقاط الخبرة"، وبساعدك فوراً 🧪'
-    : 'Try asking about "experiments", "the lab", or "XP points" — I can help right away 🧪'
+    ? 'Ù…Ù…ÙƒÙ† ØªØ³Ø£Ù„ Ø¹Ù† "Ø§Ù„ØªØ¬Ø§Ø±Ø¨" Ø£Ùˆ "Ø§Ù„Ù…Ø®ØªØ¨Ø±" Ø£Ùˆ "Ù†Ù‚Ø§Ø· Ø§Ù„Ø®Ø¨Ø±Ø©"ØŒ ÙˆØ¨Ø³Ø§Ø¹Ø¯Ùƒ ÙÙˆØ±Ø§Ù‹ ðŸ§ª'
+    : 'Try asking about "experiments", "the lab", or "XP points" â€” I can help right away ðŸ§ª'
 }
 
 function send(text) {
@@ -110,7 +110,7 @@ function send(text) {
 </script>
 
 <template>
-  <div class="fixed bottom-5 end-5 z-[100] flex flex-col items-end gap-3">
+  <div class="fixed bottom-4 end-4 z-[100] flex flex-col items-end gap-2">
     <!-- Chat window -->
     <Transition
       enter-active-class="transition duration-300 ease-out"
@@ -122,7 +122,7 @@ function send(text) {
     >
       <div
         v-if="open"
-        class="w-[22rem] max-w-[92vw] h-[32rem] max-h-[75vh] flex flex-col rounded-3xl overflow-hidden border border-white/40 shadow-2xl shadow-primary-900/20 backdrop-blur-xl bg-white/90"
+        class="w-[22rem] max-w-[92vw] h-[30rem] max-h-[65vh] flex flex-col rounded-3xl overflow-hidden border border-white/40 shadow-2xl shadow-primary-900/20 backdrop-blur-xl bg-white/90"
       >
         <!-- Header -->
         <div class="relative flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-primary-600 via-primary-500 to-fuchsia-500 text-white overflow-hidden">
@@ -141,13 +141,13 @@ function send(text) {
             </svg>
           </div>
           <div class="relative flex-1 min-w-0">
-            <p class="font-bold leading-tight truncate">{{ locale === 'ar' ? 'فلاسكو' : 'Flasko' }}</p>
+            <p class="font-bold leading-tight truncate">{{ locale === 'ar' ? 'ÙÙ„Ø§Ø³ÙƒÙˆ' : 'Flasko' }}</p>
             <p class="text-xs text-white/80 flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-              {{ locale === 'ar' ? 'متصل الآن' : 'Online now' }}
+              {{ locale === 'ar' ? 'Ù…ØªØµÙ„ Ø§Ù„Ø¢Ù†' : 'Online now' }}
             </p>
           </div>
-          <button @click="reset" :title="locale === 'ar' ? 'إعادة تعيين' : 'Reset'" class="relative w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors">
+          <button @click="reset" :title="locale === 'ar' ? 'Ø¥Ø¹Ø§Ø¯Ø© ØªØ¹ÙŠÙŠÙ†' : 'Reset'" class="relative w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors">
             <RotateCcw class="w-4 h-4" />
           </button>
           <button @click="open = false" class="relative w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors">
@@ -194,7 +194,7 @@ function send(text) {
           <input
             v-model="input"
             type="text"
-            :placeholder="locale === 'ar' ? 'اكتب سؤالك هون...' : 'Type your question...'"
+            :placeholder="locale === 'ar' ? 'Ø§ÙƒØªØ¨ Ø³Ø¤Ø§Ù„Ùƒ Ù‡ÙˆÙ†...' : 'Type your question...'"
             class="flex-1 text-sm bg-gray-100 rounded-full px-4 py-2.5 outline-none focus:ring-2 focus:ring-primary-400 transition-shadow"
           />
           <button

@@ -2,8 +2,6 @@
 
 const messages = {
   en: {
-    siteName: 'Virtual Chemistry Lab',
-    langLabel: 'العربية',
     nav: { home: 'Home', experiments: 'Experiments', lab: 'Virtual Lab', dashboard: 'Dashboard', leaderboard: 'Leaderboard', about: 'About', signin: 'Sign In', getstarted: 'Get Started' },
     hero: {
       badge: 'Interactive Learning Platform',
@@ -22,30 +20,36 @@ const messages = {
       lang: { title: 'Arabic & English', desc: 'Full support for Arabic with RTL layout.' },
     },
     experimentsSection: { title: 'Featured Experiments', subtitle: 'Hand-picked to give you a great first experience in the lab.', learnMore: 'Learn more', start: 'Start' },
-    testimonials: {
-      title: 'What Students & Teachers Say',
-      t1: { name: 'Layla', role: '10th Grade', text: 'First time I truly understood titration. The animations helped a lot.' },
-      t2: { name: 'Mr. Adnan', role: 'Teacher', text: 'A great tool for my class - students got hooked on it.' },
-      t3: { name: 'Omar', role: '8th Grade', text: 'The XP and badge system keeps me coming back every day.' },
+    testimonials: { title: 'What Students & Teachers Say' },
+    faq: {
+      title: 'Frequently Asked Questions',
+      items: [
+        { q: 'Is the virtual lab free?', a: 'Yes, the platform is completely free for all students and teachers.' },
+        { q: 'Does it support Arabic?', a: 'Yes, the site fully supports Arabic with RTL layout.' },
+        { q: 'What grade levels is it for?', a: 'Suitable for middle and high school students.' },
+      ],
     },
-    faq: { title: 'Frequently Asked Questions' },
     cta: { title: 'Try, Discover, Master Chemistry - Safely', cta1: 'Get Started', cta2: 'Explore Experiments' },
     footer: { tagline: 'Made with love for curious minds.', product: 'Product', company: 'Company', contact: 'Contact', rights: 'Copyright 2026 Virtual Chemistry Lab' },
-    experimentsPage: { title: 'Experiments', subtitle: 'Hand-picked to give you a great first experience in the lab.', all: 'All', start: 'Start' },
+    experimentsPage: { title: 'Experiments', subtitle: 'Hand-picked to give you a great first experience in the lab.', all: 'All' },
     labPage: {
       title: 'Virtual Lab',
       subtitle: 'Mix chemicals, watch the reaction, and learn the science behind it.',
       addHCl: 'Add HCl', addNaOH: 'Add NaOH', addIndicator: 'Add Indicator', heat: 'Heat', reset: 'Reset',
       ph: 'pH Level', temp: 'Temperature',
+      idle: 'Idle - add a chemical to begin',
+      addedHCl: 'Added hydrochloric acid - pH decreased',
+      addedNaOH: 'Added sodium hydroxide - pH increased',
+      acidic: 'Indicator turns red - solution is acidic',
+      basic: 'Indicator turns blue - solution is basic',
+      neutral: 'Indicator turns green - solution is neutral',
+      heated: 'Heated - temperature is now',
     },
     login: { title: 'Welcome Back', subtitle: 'Sign in to continue your chemistry journey', email: 'Email', password: 'Password', remember: 'Remember me', forgot: 'Forgot password?', submit: 'Sign In', noAccount: 'Do not have an account?', signup: 'Sign up' },
     register: { title: 'Create Your Account', subtitle: 'Start learning chemistry the fun way', name: 'Full Name', email: 'Email', password: 'Password', submit: 'Create Account', haveAccount: 'Already have an account?', signin: 'Sign in' },
     dashboard: { welcome: 'Welcome back', title: 'Your Dashboard', level: 'Level', completed: 'Completed', remaining: 'Remaining', streak: 'Day Streak', recommended: 'Recommended For You', start: 'Start' },
     leaderboard: { title: 'Leaderboard', subtitle: 'Top learners this week' },
-    achievements: {
-      title: 'Achievements', subtitle: 'Badges you have unlocked on your chemistry journey.', unlocked: 'Unlocked', locked: 'Locked',
-      a1: 'First Experiment', a2: '5-Day Streak', a3: 'Quiz Master', a4: 'Fast Learner', a5: 'Perfect Score', a6: 'Chemistry Pro',
-    },
+    achievements: { title: 'Achievements', subtitle: 'Badges you have unlocked on your chemistry journey.', unlocked: 'Unlocked', locked: 'Locked' },
     about: { title: 'About Virtual Chemistry Lab', body: 'We help middle and high school students master chemistry through safe, interactive experiments and beautiful animations. Built for the classroom, loved at home.' },
     contact: { title: 'Contact Us', name: 'Name', email: 'Email', message: 'Message', submit: 'Send Message' },
     experiments: {
@@ -59,8 +63,6 @@ const messages = {
     categories: { all: 'All', acidsBases: 'Acids & Bases', reactions: 'Chemical Reactions', electro: 'Electrochemistry', organic: 'Organic Chemistry', skills: 'Lab Skills', everyday: 'Everyday Chemistry' },
   },
   ar: {
-    siteName: 'مختبر الكيمياء الافتراضي',
-    langLabel: 'English',
     nav: { home: 'الرئيسية', experiments: 'التجارب', lab: 'المختبر الافتراضي', dashboard: 'لوحتي', leaderboard: 'المتصدرون', about: 'عن الموقع', signin: 'تسجيل الدخول', getstarted: 'ابدأ الآن' },
     hero: {
       badge: 'منصة تعلم تفاعلية',
@@ -79,30 +81,36 @@ const messages = {
       lang: { title: 'عربي وإنجليزي', desc: 'دعم كامل للغة العربية مع اتجاه RTL.' },
     },
     experimentsSection: { title: 'تجارب مختارة', subtitle: 'مختارة بعناية لتعطيك أول تجربة رائعة.', learnMore: 'اعرف أكثر', start: 'ابدأ' },
-    testimonials: {
-      title: 'رأي الطلاب والمعلمين',
-      t1: { name: 'ليلى', role: 'الصف العاشر', text: 'أول مرة بفهم المعايرة صح. الرسوم المتحركة ساعدتني كتير.' },
-      t2: { name: 'الأستاذ عدنان', role: 'معلم', text: 'أداة رائعة لصفي - الطلاب صاروا متعلقين فيها.' },
-      t3: { name: 'عمر', role: 'الصف الثامن', text: 'نظام النقاط والأوسمة بيخليني أرجع كل يوم.' },
+    testimonials: { title: 'رأي الطلاب والمعلمين' },
+    faq: {
+      title: 'الأسئلة الشائعة',
+      items: [
+        { q: 'هل المختبر الافتراضي مجاني؟', a: 'أيوة، المنصة مجانية بالكامل لكل الطلاب والمعلمين.' },
+        { q: 'هل بيدعم اللغة العربية؟', a: 'أيوة، الموقع بيدعم العربية بالكامل مع اتجاه من اليمين لليسار.' },
+        { q: 'لأي صفوف دراسية مناسب؟', a: 'مناسب لطلاب المرحلة المتوسطة والثانوية.' },
+      ],
     },
-    faq: { title: 'الأسئلة الشائعة' },
     cta: { title: 'جرب واكتشف وأتقن الكيمياء بأمان', cta1: 'ابدأ الآن', cta2: 'استكشف التجارب' },
     footer: { tagline: 'صنع بحب للعقول الفضولية.', product: 'المنتج', company: 'الشركة', contact: 'تواصل معنا', rights: 'حقوق النشر 2026 مختبر الكيمياء الافتراضي' },
-    experimentsPage: { title: 'التجارب', subtitle: 'مختارة بعناية لتعطيك أول تجربة رائعة.', all: 'الكل', start: 'ابدأ' },
+    experimentsPage: { title: 'التجارب', subtitle: 'مختارة بعناية لتعطيك أول تجربة رائعة.', all: 'الكل' },
     labPage: {
       title: 'المختبر الافتراضي',
       subtitle: 'امزج المواد وراقب التفاعل وتعلم العلم وراءه.',
       addHCl: 'إضافة HCl', addNaOH: 'إضافة NaOH', addIndicator: 'إضافة الكاشف', heat: 'تسخين', reset: 'إعادة تعيين',
       ph: 'الرقم الهيدروجيني', temp: 'درجة الحرارة',
+      idle: 'خامل - أضف مادة كيميائية للبدء',
+      addedHCl: 'تمت إضافة حمض الهيدروكلوريك - انخفض الرقم الهيدروجيني',
+      addedNaOH: 'تمت إضافة هيدروكسيد الصوديوم - ارتفع الرقم الهيدروجيني',
+      acidic: 'الكاشف يتحول للأحمر - الوسط حمضي',
+      basic: 'الكاشف يتحول للأزرق - الوسط قاعدي',
+      neutral: 'الكاشف أخضر - الوسط متعادل',
+      heated: 'تم التسخين - الحرارة الآن',
     },
     login: { title: 'أهلا من جديد', subtitle: 'سجل الدخول لمتابعة رحلتك', email: 'البريد الإلكتروني', password: 'كلمة المرور', remember: 'تذكرني', forgot: 'نسيت كلمة المرور؟', submit: 'تسجيل الدخول', noAccount: 'ما عندك حساب؟', signup: 'أنشئ حساب' },
     register: { title: 'أنشئ حسابك', subtitle: 'ابدأ تعلم الكيمياء بطريقة ممتعة', name: 'الاسم الكامل', email: 'البريد الإلكتروني', password: 'كلمة المرور', submit: 'إنشاء حساب', haveAccount: 'عندك حساب؟', signin: 'سجل الدخول' },
     dashboard: { welcome: 'أهلا فيك من جديد', title: 'لوحتك', level: 'المستوى', completed: 'مكتملة', remaining: 'متبقية', streak: 'تتابع الأيام', recommended: 'موصى بها لك', start: 'ابدأ' },
     leaderboard: { title: 'المتصدرون', subtitle: 'أفضل المتعلمين هالأسبوع' },
-    achievements: {
-      title: 'الإنجازات', subtitle: 'الأوسمة يلي فتحتها بمسيرتك بالكيمياء.', unlocked: 'مفتوح', locked: 'مقفول',
-      a1: 'أول تجربة', a2: 'تتابع 5 أيام', a3: 'ملك الاختبارات', a4: 'متعلم سريع', a5: 'علامة كاملة', a6: 'محترف كيمياء',
-    },
+    achievements: { title: 'الإنجازات', subtitle: 'الأوسمة يلي فتحتها بمسيرتك بالكيمياء.', unlocked: 'مفتوح', locked: 'مقفول' },
     about: { title: 'عن مختبر الكيمياء الافتراضي', body: 'نساعد طلاب المرحلة المتوسطة والثانوية على إتقان الكيمياء من خلال تجارب آمنة وتفاعلية.' },
     contact: { title: 'تواصل معنا', name: 'الاسم', email: 'البريد الإلكتروني', message: 'الرسالة', submit: 'إرسال الرسالة' },
     experiments: {

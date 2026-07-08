@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+﻿import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import ExperimentsView from '../views/ExperimentsView.vue'
 import LabView from '../views/LabView.vue'
@@ -9,6 +9,8 @@ import LeaderboardView from '../views/LeaderboardView.vue'
 import AchievementsView from '../views/AchievementsView.vue'
 import AboutView from '../views/AboutView.vue'
 import ContactView from '../views/ContactView.vue'
+import ProfileView from '../views/ProfileView.vue'
+import ReviewsView from '../views/ReviewsView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -23,6 +25,8 @@ const router = createRouter({
     { path: '/achievements', name: 'achievements', component: AchievementsView },
     { path: '/about', name: 'about', component: AboutView },
     { path: '/contact', name: 'contact', component: ContactView },
+    { path: '/profile', name: 'profile', component: ProfileView },
+    { path: '/reviews', name: 'reviews', component: ReviewsView },
   ],
 })
 
